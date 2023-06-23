@@ -32,6 +32,6 @@ On a content type, there is a display mode available to store the fields you wan
 
 1. Go to `/admin/structure/types/manage/my_content_type`
 2. Click the tab that says *Manage display*
-   ![manage display](./images/sc01_manage_display.png)
-3. Scroll to the bottom of the page, 1. expand *Custom display settings*, 2. select *Search index*, 3. click *save*
+   ![](./images/sc01_manage_display.png)
+3. Scroll to the bottom of the page, 1. expand *Custom display settings*, 2. select *Search index*, 3. click *save*. This makes the display mode available to work with.
    ![](./images/sc01_add_search_display.png)
