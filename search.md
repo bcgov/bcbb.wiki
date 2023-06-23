@@ -23,3 +23,14 @@ The search module included in the base-build is a custom module that includes de
 3. check the box to the left of `bcbb_search`
 4. Scroll to the bottom of the page
 5. click *Install*
+
+> **TIP**: If you have access to the command line, you can install by typing `drush en bcbb_search` from the directory containing your project
+
+## Configure the search display mode
+
+On a content type, there is a display mode available to store the fields you want indexed in a search.
+
+1. Go to `/admin/structure/types/manage/my_content_type`
+2. Click the tab that says *Manage display*
+   ![manage display](./images/sc01_manage_display.png)
+3.
