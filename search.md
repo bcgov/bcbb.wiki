@@ -47,7 +47,7 @@ On a content type, there is a display mode available to store the fields you wan
 
 For search to work, a database server needs to be configured. By default, Drupal will create default search DB. For small projects, you can leave this alone. For large projects it is best to use an external search DB such as SOLR and connect your Drupal project to it.
 
-> **Note**: If you start with a default Drupal DB server, then switch over to Solr, go to `/admin/config/search/search-api/index/default_index/processors`, look for prcessors with the comment **It is recommended not to use this processor with the selected server.**, de-select them and save.
+> **Note**: If you start with a default Drupal DB server, then switch over to Solr, go to `/admin/config/search/search-api/index/default_index/processors`, look for prcessors with the comment **"It is recommended not to use this processor with the selected server."**, de-select them and save.
 
 ## Configure search
 
