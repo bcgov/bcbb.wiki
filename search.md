@@ -66,7 +66,7 @@ Manage the search fields at `/admin/config/search/search-api/index/default_index
 #### General
 
 1. In the *General* section, click *edit* in the operations column
-2. Select the user role of people that can use this search. The most common is *Anonymous user* which would allow anyone to use the search.
+2. Select the user role to be used in the rendering of the HTML. The most common is *Anonymous user* which would render the HTML as if it were being viewed by the anonymous user.
 3. In *View mode* select *Search index*. This is the view mode you created earlier and contains the fields you want indexed.
 4. Do this for each of your content sources
 5. save
