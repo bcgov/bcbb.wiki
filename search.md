@@ -105,4 +105,15 @@ Once the search view as been completed, fields defined in that view can now be u
 13. Under the “Operator” ensure it is set to AND. This is typical behaviour for facets to NARROW search results, rather than broaden search results.  Use cases will vary, but the majority of the time AND is the preferred operator.
 14. click save
 15. repeat for all additional facets
+16. ensure that a facet summary is created and that the selected facets are included in the summary.  This is also where the facet reset is configured along with its label
+
+## Configure the search page
+
+There are many different ways the search page can be built in Drupal, however the tried and trued method is to use a custom panel page so that each of the individual blocks, facets, summaries, and other items can be easily placed and themed.
+
+1. go to admin/structure/page_manager/manage/site_search/general
+2. go to the search site content: https://dv21.openplus.ca/admin/structure/page_manager/manage/site_search/page_variant__site_search-panels_variant-0__content?js=nojs
+3. add the search block exposed form
+4. Add the current search filters (Facet summary)
+
 
