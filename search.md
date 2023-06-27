@@ -72,3 +72,17 @@ Manage the search fields at `/admin/config/search/search-api/index/default_index
 5. save
 
 ![](./images/sc_manage_search_fields_general.png)
+
+## Configure the search view
+
+By default, the BC base build will come with a search view.  This view should contain what should be displayed in search results, along with any field that will be used as a facet.  If a particular facet field should not be displayed in the search results it can be hidden.
+
+1. go to /admin/structure/views/view/site_search
+2. Ensure that Excerpt is added as a field as this will be the except returned from search based on the keywords being used to search
+3. Because of the way Views renders individual fields, if a single search item is to have further HTML structure, it is actually easier to hide all of the fields and then use a Custom text field to structure the results.  The default search view is structured this way and the Global: Custom text field is actually what is rendered in the view and it uses tokens of the fields {{ field_name }} above it to determine the final render.
+4. If there are certain fields that are intended to be used as a facet source, they must be added as a field in this view as they will become the source of the facet when configuring facets further down
+5. Note the Format settings where row classes are added
+6. Note the Filter criteria Search: Fulltext search (this is the keyword filter) and note that it is exposed to the user
+7. Note that the sort criteria is the Relevance.  If date is an important aspect of order, it is better to boost a date field in search and leave the View sort as Relevance.
+8. Note the Header contains the Results summary
+
