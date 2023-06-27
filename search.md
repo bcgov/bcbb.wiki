@@ -112,7 +112,7 @@ Once the search view as been completed, fields defined in that view can now be u
 There are many different ways the search page can be built in Drupal, however the tried and trued method is to use a custom panel page so that each of the individual blocks, facets, summaries, and other items can be easily placed and themed.
 
 1. go to admin/structure/page_manager/manage/site_search/general
-2. go to the search site content: https://dv21.openplus.ca/admin/structure/page_manager/manage/site_search/page_variant__site_search-panels_variant-0__content?js=nojs
+2. go to the search site content:admin/structure/page_manager/manage/site_search/page_variant__site_search-panels_variant-0__content?js=nojs
 3. add the search block exposed form
 4. add the current search filters (Facet summary)
 5. add the search view
