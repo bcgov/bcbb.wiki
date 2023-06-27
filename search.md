@@ -86,3 +86,23 @@ By default, the BC base build will come with a search view.  This view should co
 7. Note that the sort criteria is the Relevance.  If date is an important aspect of order, it is better to boost a date field in search and leave the View sort as Relevance.
 8. Note the Header contains the Results summary
 
+## Configure the facets
+
+Once the search view as been completed, fields defined in that view can now be used as facets.
+
+1. go to admin/config/search/facets
+2. click add facet
+3. choose the search view
+4. choose the Field in that view to be used as a facet
+5. give it a name
+6. the widget should be list of links, ensure that “show the amount of results is selected”, 
+7. if the facet will contain a large number of results, it can be limited by using the “Soft limit”
+8. do not set the reset link as these will be controlled by the facet summary
+9. if the facet is a hierarchical taxonomy vocabulary, and that hierarchy needs to be maintained, it must be built by selecting “Build hierarchy tree”
+10. if there is a dependancy on another facet, choose “dependent facet” to configure which other facet controls the appearance of this one
+11. if this is a date facet, choose “Date item processor” to ensure proper date functionality
+12. if this is a taxonomy vocabulary, ensure that the “Transform entity ID to label” is selected, otherwise only the TIDs will be displayed
+13. Under the “Operator” ensure it is set to AND. This is typical behaviour for facets to NARROW search results, rather than broaden search results.  Use cases will vary, but the majority of the time AND is the preferred operator.
+14. click save
+15. repeat for all additional facets
+
