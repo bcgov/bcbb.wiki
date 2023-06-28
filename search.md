@@ -1,11 +1,3 @@
-include:
-
-installation
-config search api
-config facets
-config search results view mode
-config search results view (just a mention this is where to do it, now how to use views)
-config search page layout
 
 ## Introduction
 
