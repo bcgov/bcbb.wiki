@@ -29,7 +29,7 @@ On a content type, there is a display mode available to store the fields you wan
    1. expand *Custom display settings*
    2. select *Search index*, 3. click *save*.
 ![](./images/sc_search_add_search_display.png)
-4. Specicify the fields you want indexed in search
+4. specify the fields you want indexed in search
    1. select the *Search index* display
    2. move fields you do not want indexed to the *Disabled* section.
    ![](./images/sc_search_select_search_index.png)
@@ -37,9 +37,9 @@ On a content type, there is a display mode available to store the fields you wan
 
 ## Configure Database server
 
-For search to work, a database server needs to be configured. By default, Drupal will create default search DB. For small projects, you can leave this alone. For large projects it is best to use an external search DB such as SOLR and connect your Drupal project to it.
+For search to work, a database server needs to be configured. By default, Drupal will create a default search DB. For small projects, you can leave this alone. For large projects, it is best to use an external search DB such as SOLR and connect your Drupal project to it.
 
-> **Note**: If you start with a default Drupal DB server, then switch over to Solr, go to `/admin/config/search/search-api/index/default_index/processors`, look for prcessors with the comment **"It is recommended not to use this processor with the selected server."**, de-select them and save.
+> **Note**: If you start with a default Drupal DB server, then switch over to Solr, go to `/admin/config/search/search-api/index/default_index/processors`, look for processors with the comment **"It is recommended not to use this processor with the selected server."**, de-select them and save.
 
 ## Configure search
 
@@ -67,45 +67,69 @@ Manage the search fields at `/admin/config/search/search-api/index/default_index
 
 ## Configure the search view
 
-By default, the BC base build will come with a search view.  This view should contain what should be displayed in search results, along with any field that will be used as a facet.  If a particular facet field should not be displayed in the search results it can be hidden.
+By default, the BC base build will come with a search view. This view should contain fields to be displayed in search results, along with any field to be used as a facet.  Hide a facet field if you do not want it to display in the search results.
 
-1. go to /admin/structure/views/view/site_search
-2. Ensure that Excerpt is added as a field as this will be the except returned from search based on the keywords being used to search
-3. Because of the way Views renders individual fields, if a single search item is to have further HTML structure, it is actually easier to hide all of the fields and then use a Custom text field to structure the results.  The default search view is structured this way and the Global: Custom text field is actually what is rendered in the view and it uses tokens of the fields {{ field_name }} above it to determine the final render.
-4. If there are certain fields that are intended to be used as a facet source, they must be added as a field in this view as they will become the source of the facet when configuring facets further down
-5. Note the Format settings where row classes are added
-6. Note the Filter criteria Search: Fulltext search (this is the keyword filter) and note that it is exposed to the user
-7. Note that the sort criteria is the Relevance.  If date is an important aspect of order, it is better to boost a date field in search and leave the View sort as Relevance.
-8. Note the Header contains the Results summary
+### Configure the fields
+
+1. Go to `/admin/structure/views/view/site_search`
+2. Add that *Search:Excerpt* as a field.  The excerpt is displayed when people search for keywords.
+   > **Note**:  Because of the way Views renders individual fields, if a single search item is to have further HTML structure, it is easier to hide all the fields and then use a Custom text field to structure the results. The default search view is structured this way and the *Global: Custom text field* is rendered in the view. The  *Global: Custom text field* uses tokens of the fields `{{ field_name }}` to determine the final render. This field can only render fields that appear before it. We recommend keeping at the bottom of the field list.
+
+3. If there are certain fields that are used as a facet source, add them as fields in this view. They are the required source of the facets you will configure.
+
+### Filtering and sorting
+
+1. The filter *Search: Fulltext search*  (the keyword filter) is exposed to the user
+2. The sort criteria is the *Relevance*. If *date* is an important aspect of order, it is better to boost a date field in search settings and leave the view sort as relevance.
+8. The *Header* contains the results summary that you see at the top of the search page
 
 ## Configure the facets
 
-Once the search view as been completed, fields defined in that view can now be used as facets.
+Once the search view is complete, fields defined in that view can be used as facets.
 
-1. go to admin/config/search/facets
-2. click add facet
-3. choose the search view
-4. choose the Field in that view to be used as a facet
-5. give it a name
-6. the widget should be list of links, ensure that “show the amount of results is selected”, 
-7. if the facet will contain a large number of results, it can be limited by using the “Soft limit”
-8. do not set the reset link as these will be controlled by the facet summary
-9. if the facet is a hierarchical taxonomy vocabulary, and that hierarchy needs to be maintained, it must be built by selecting “Build hierarchy tree”
-10. if there is a dependancy on another facet, choose “dependent facet” to configure which other facet controls the appearance of this one
-11. if this is a date facet, choose “Date item processor” to ensure proper date functionality
-12. if this is a taxonomy vocabulary, ensure that the “Transform entity ID to label” is selected, otherwise only the TIDs will be displayed
-13. Under the “Operator” ensure it is set to AND. This is typical behaviour for facets to NARROW search results, rather than broaden search results.  Use cases will vary, but the majority of the time AND is the preferred operator.
-14. click save
-15. repeat for all additional facets
-16. ensure that a facet summary is created and that the selected facets are included in the summary.  This is also where the facet reset is configured along with its label
+### Add a facet
 
-## Configure the search page
+1. Go to `admin/config/search/facets`
+2. Click *add facet*
+3. Under *Facet source* choose *View site search, display block*
+4. Choose the field in that view to be used as a facet
+5. The value entered the *Name* field will display in the facets column on the search page.
+6. Save
 
-There are many different ways the search page can be built in Drupal, however the tried and trued method is to use a custom panel page so that each of the individual blocks, facets, summaries, and other items can be easily placed and themed.
+### Configure the facet
 
-1. go to admin/structure/page_manager/manage/site_search/general
-2. go to the search site content:admin/structure/page_manager/manage/site_search/page_variant__site_search-panels_variant-0__content?js=nojs
-3. add the search block exposed form
-4. add the current search filters (Facet summary)
-5. add the search view
-6. add the facets on the right and order them
+Once you save a facet, the configuration page opens for the facet you just created.
+
+1. The widget should be a list of links, ensure that *show the amount of results* is selected.
+2. f the facet will contain a large number of results, limit it by using the *Soft limit* option
+8. **Note**: do not set the reset link as these will be controlled by the facet summary
+9. If the facet is a hierarchical taxonomy vocabulary, and that hierarchy needs to be maintained, select *Build hierarchy tree*
+10. if there is a dependancy on another facet, choose *Dependent facet*  to configure which other facet controls the appearance of this one
+11. Choose *Date item processor* for date facets to ensure proper date functionality
+12. For taxonomy vocabulary facets, select *Transform entity ID to label* or only the TIDs will display
+13. Set the “Operator” to `AND`. This is typical behaviour for facets to narrow search results. Use cases will vary, but most of the time `AND` is the preferred operator.
+14. Save
+
+> **Note**: This needs clarification
+>
+> ensure that a facet summary is created and that the selected facets are included in the summary.  This is also where the facet reset is configured along with its label
+>
+## Configure the search results page
+
+There are many ways to build a search page in Drupal. The default method used by the base-build is to use a custom panel page.  With this approach, each of the individual blocks, facets, summaries, and other items can easily be placed and themed.
+
+1. Go to `admin/structure/page_manager/manage/site_search/general`
+2. Under *Variants* on the left, click *Search site* to expand it and click on *Content*
+3. *Exposed form: site_search-block_1* is enabled by default. This is the exposed filter from the view. If it is missing, or if you need to add a different search block:
+   1. Select *Add block*
+   2. Select the block you want to add, most likely in the *Views* section
+   3. Select *add block*
+4. *Current search filters* are available by default this is the facet summary. You can remove them, replace them or add another block.
+5. Add the search results view. This is the view you previously configured. by default, it will be `views_block:site_search-block_1`
+6. By default, the `bcbb_search` module includes the *Conent type* facet. Add facets you have created by:
+   1. Select *Add block*
+   2. Select the facet block you want to add, it will be in the *Facets* section
+   3. Select *add block*
+7. Select *Update and save* at the bottom of the page.
+
+> **Note:** while you are working with the content section of the varant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
