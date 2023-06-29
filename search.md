@@ -132,4 +132,4 @@ There are many ways to build a search page in Drupal. The default method used by
    3. Select *add block*
 7. Select *Update and save* at the bottom of the page.
 
-> **Note:** while you are working with the content section of the varant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
+> **Note**: while you are working with the content section of the varant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
