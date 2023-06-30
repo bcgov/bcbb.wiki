@@ -74,6 +74,7 @@ By default, the BC base build will come with a search view. This view should con
 1. Go to `/admin/structure/views/view/site_search`
 2. Add that *Search:Excerpt* as a field.  The excerpt is displayed when people search for keywords.
    > **Note**:  Because of the way Views renders individual fields, if a single search item is to have further HTML structure, it is easier to hide all the fields and then use a Custom text field to structure the results. The default search view is structured this way and the *Global: Custom text field* is rendered in the view. The  *Global: Custom text field* uses tokens of the fields `{{ field_name }}` to determine the final render. This field can only render fields that appear before it. We recommend keeping at the bottom of the field list.
+   > ![](images/sc_search_global_text_area_with_tokens.png)
 
 3. If there are certain fields that are used as a facet source, add them as fields in this view. They are the required source of the facets you will configure.
 
@@ -82,6 +83,8 @@ By default, the BC base build will come with a search view. This view should con
 1. The filter *Search: Fulltext search*  (the keyword filter) is exposed to the user
 2. The sort criteria is the *Relevance*. If *date* is an important aspect of order, it is better to boost a date field in search settings and leave the view sort as relevance.
 8. The *Header* contains the results summary that you see at the top of the search page
+
+![](images/sc_search_view_settings.png)
 
 ## Configure the facets
 
@@ -96,12 +99,14 @@ Once the search view is complete, fields defined in that view can be used as fac
 5. The value entered the *Name* field will display in the facets column on the search page.
 6. Save
 
-### Configure the facet
+![](images/sc_facets_add_facet.png)
+
+#### Configure the facet
 
 Once you save a facet, the configuration page opens for the facet you just created.
 
 1. The widget should be a list of links, ensure that *show the amount of results* is selected.
-2. f the facet will contain a large number of results, limit it by using the *Soft limit* option
+2. if the facet will contain a large number of results, limit it by using the *Soft limit* option
 8. **Note**: do not set the reset link as these will be controlled by the facet summary
 9. If the facet is a hierarchical taxonomy vocabulary, and that hierarchy needs to be maintained, select *Build hierarchy tree*
 10. if there is a dependancy on another facet, choose *Dependent facet*  to configure which other facet controls the appearance of this one
@@ -109,11 +114,14 @@ Once you save a facet, the configuration page opens for the facet you just creat
 12. For taxonomy vocabulary facets, select *Transform entity ID to label* or only the TIDs will display
 13. Set the “Operator” to `AND`. This is typical behaviour for facets to narrow search results. Use cases will vary, but most of the time `AND` is the preferred operator.
 14. Save
+15. go to `/admin/config/search/facets`and validate that you see the facet you created in the list
+  ![](images/sc_facets_summary.png)
 
-> **Note**: This needs clarification
->
-> ensure that a facet summary is created and that the selected facets are included in the summary.  This is also where the facet reset is configured along with its label
->
+### Configure or delete existing facet
+
+1. go to `admin/config/search/facets`
+2. in the operations column, select `edit` or `delete`
+
 ## Configure the search results page
 
 There are many ways to build a search page in Drupal. The default method used by the base-build is to use a custom panel page.  With this approach, each of the individual blocks, facets, summaries, and other items can easily be placed and themed.
@@ -131,5 +139,7 @@ There are many ways to build a search page in Drupal. The default method used by
    2. Select the facet block you want to add, it will be in the *Facets* section
    3. Select *add block*
 7. Select *Update and save* at the bottom of the page.
+
+![](images/sc_search_display.png)
 
 > **Note:** while you are working with the content section of the varant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
