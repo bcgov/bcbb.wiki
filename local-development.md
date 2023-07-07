@@ -121,3 +121,16 @@ Once this is set up, you can export config with `ddev drush cr` or import config
 
 1. `ddev composer update` // update composer.lock
 2. `ddev drush cr` // clear caches
+
+## Local dev workflow
+
+With several people working on a project, it is best if everyone works locally and submits pull requests for their work.
+
+1. `git pull` // make sure you have the latest code and config
+2. `ddev drush cim` // make sure the latest config is in the DB
+3. `git checkout -b my-feature` // make a new branch
+4. make your code changes
+5. make any config changes using the UI for the project
+6. `ddev drush cex` export the config changes so they can be tracked
+7. commit and push your changes
+8. submit pull request on GitHub
