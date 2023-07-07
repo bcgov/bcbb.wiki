@@ -72,7 +72,7 @@ By default, the BC base build will come with a search view. This view should con
 ### Configure the fields
 
 1. Go to `/admin/structure/views/view/site_search`
-2. Add that *Search:Excerpt* as a field.  The excerpt is displayed when people search for keywords.
+2. Add *Search: Excerpt* as a field.  The excerpt is displayed when people search for keywords.
    > **Note**:  Because of the way Views renders individual fields, if a single search item is to have further HTML structure, it is easier to hide all the fields and then use a Custom text field to structure the results. The default search view is structured this way and the *Global: Custom text field* is rendered in the view. The  *Global: Custom text field* uses tokens of the fields `{{ field_name }}` to determine the final render. This field can only render fields that appear before it. We recommend keeping at the bottom of the field list.
    > ![](images/sc_search_global_text_area_with_tokens.png)
 
@@ -142,4 +142,4 @@ There are many ways to build a search page in Drupal. The default method used by
 
 ![](images/sc_search_display.png)
 
-> **Note:** while you are working with the content section of the varant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
+> **Note:** while you are working with the content section of the variant, you will see regions **Top**, **Left** and **Right**. These are the regions as displayed on the search results page. Moving blocks between regions will affect where they display on the search page.
