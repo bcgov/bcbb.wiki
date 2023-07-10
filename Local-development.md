@@ -117,10 +117,6 @@ Once this is set up, you can export config with `ddev drush cr` or import config
 4. `ddev drush cim` // brings in any configuration changes
 5. `y` // agree to the import
 
-### Update the base-build modules and theme
-
-1. `ddev composer update` // update composer.lock
-2. `ddev drush cr` // clear caches
 
 ## Local dev workflow
 
