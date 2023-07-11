@@ -30,7 +30,7 @@ You need to create a local directory for your local project. Either an empty git
 1. `git init my-project` // creates the project directory
 2. [download the composer.json](https://github.com/bcgov/bcbb-template/blob/1.0.x/composer.json) file from the `bcbb-template` and save it to the _my-project_ directory
 3. `cd my-project` // go to the project directory you created
-4. `ddev-config` // initializes the ddev project
+4. `ddev config` // initializes the ddev project
 5. When asked for a project name, type the name of your project. This has to be a [valid host name](https://en.wikipedia.org/wiki/Hostname#Restrictions_on_valid_hostnames). Don't use spaces or special characters. For this documentation, we are using _my-project_.
 6. When asked for a docroot, use _html_. This is the directory the base build composer file uses. Since the build process uses an _html_ directory, setting it here saves additional config down the road.
 7. `y` //let ddev create the _html_ directory
