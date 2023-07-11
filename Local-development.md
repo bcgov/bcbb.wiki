@@ -1,12 +1,12 @@
 > ## Notice
 >
-> There is a lot of work outstanding on the base-build. While these instructions will get you up and running, the base-build is not ready for production.
+> There is a lot of work outstanding on the base build. While these instructions will get you up and running, the base build is not ready for production.
 
 ## Overview
 
-For local development, DDEV works well for Drupal. It is a Docker based PHP development environment that is easy to use. You can develop in DDEV with no knowledge of Docker. You can use it on Mac, Windows or Linux.
+For local development, DDEV works well for Drupal. It is a Docker-based PHP development environment that is easy to use. You can develop in DDEV with no knowledge of Docker. You can use it on Mac, Windows, or Linux.
 
-This documentation is for specific to projects that use the MFIN BC base-build. How to use DDEV is well documented. See <https://ddev.readthedocs.io/en/stable/>.
+This documentation is for specific to projects that use the MFIN BC base build. How to use DDEV is well documented. See <https://ddev.readthedocs.io/en/stable/>.
 
 Some projects will require additional local development configuration. Site specific configuration should be added to the wiki page for the project.
 
@@ -21,25 +21,25 @@ This documentation assumes:
 
 ## Starting a new project
 
-There is a [bcbb-template](https://github.com/bcgov/bcbb-template) in BC's github instance to get you started. All you really need from this is the `composer.json` file. When you set up a project, this file will fetch the modules you need from the [MFIN BC Base-build](https://github.com/bcgov/bcbb) and the [MFIN BC theme](https://github.com/bcgov/bcbb-theme).
+There is a [bcbb-template](https://github.com/bcgov/bcbb-template) in BC's github instance to get you started. All you really need from this is the `composer.json` file. When you set up a project, this file will fetch the modules you need from the [MFIN BC Base build](https://github.com/bcgov/bcbb) and the [MFIN BC theme](https://github.com/bcgov/bcbb-theme).
 
 ### Initialize the DDEV project
 
 You need to create a local directory for your local project. Either an empty git repo or a folder will work. For this documentation, we are creating a local git project, but will not be setting up a remote.
 
 1. `git init my-project` // creates the project directory
-2. [download the composer.json](https://github.com/bcgov/bcbb-template/blob/1.0.x/composer.json) file from the bcbb_template and save it to the _my-project_ directory
+2. [download the composer.json](https://github.com/bcgov/bcbb-template/blob/1.0.x/composer.json) file from the `bcbb-template` and save it to the _my-project_ directory
 3. `cd my-project` // go to the project directory you created
 4. `ddev-config` // initializes the ddev project
 5. When asked for a project name, type the name of your project. This has to be a [valid host name](https://en.wikipedia.org/wiki/Hostname#Restrictions_on_valid_hostnames). Don't use spaces or special characters. For this documentation, we are using _my-project_.
-6. When asked for a docroot, use _html_. This is the directory the base-build composer file uses. Since the build process uses an _html_ directory, setting it here saves additional config down the road.
+6. When asked for a docroot, use _html_. This is the directory the base build composer file uses. Since the build process uses an _html_ directory, setting it here saves additional config down the road.
 7. `y` //let ddev create the _html_ directory
 8. For project type, type `drupal10`.
 9. `ddev start` //starts the container
 
-## Install Drupal with base-build
+## Install Drupal with base build
 
-1. `ddev composer install` // installs Drupal using the composer template. The template will get instructions from the base-build and get the theme.
+1. `ddev composer install` // installs Drupal using the composer template. The template will get instructions from the base build and get the theme.
 2. `ddev launch` //this will launch a browser window where you can continue setting up Drupal. This will be familiar to anyone who has installed Drupal before.
 
 Once you have installed Drupal, your site will be at <https://my-project.ddev.site/>.
@@ -84,22 +84,21 @@ Config sync is useful because it allows you to track configuration across enviro
 
 Assuming you want to use cofig sync with config split, you need to make sure the following directories exist at the root of your project:
 
-- /config/sync
-- /config/split/dev
-- /config/split/prod
+- `/config/sync`
+- `/config/split/dev`
+- `/config/split/prod`
 
 In your _settings.local.php_ file, add the following:
 
 ```
-// config sync directory
+// config sync directory.
 $settings['config_sync_directory'] = '../config/sync';
 
-// dev environment split (commented out as we want to use local split)
-// $config['config_split.config_split.dev']['status'] = TRUE;
+// prod environment split (commented out as we want to use local split).
+// $config['config_split.config_split.prod']['status'] = TRUE;
 
-// local environment split 
-$config['config_split.config_split.local']['status'] = TRUE;
-
+// local environment split.
+$config['config_split.config_split.dev']['status'] = TRUE;
 ```
 
 Once this is set up, you can export config with `ddev drush cr` or import config with `ddev drush cim`.
