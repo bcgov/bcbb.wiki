@@ -88,7 +88,9 @@ Assuming you want to use cofig sync with config split, you need to make sure the
 - `/config/split/dev`
 - `/config/split/prod`
 
-In your _settings.local.php_ file, add the following:
+Edit `settings.php`. At the bottom, un-comment the code which loads `settings.local.php`.
+
+In your `settings.local.php` file, add the following:
 
 ```
 // config sync directory.
