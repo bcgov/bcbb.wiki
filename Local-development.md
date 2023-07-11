@@ -94,10 +94,10 @@ In your _settings.local.php_ file, add the following:
 // config sync directory.
 $settings['config_sync_directory'] = '../config/sync';
 
-// prod environment split (commented out as we want to use local split).
+// prod environment split (commented out as we want to use dev split).
 // $config['config_split.config_split.prod']['status'] = TRUE;
 
-// local environment split.
+// dev environment split.
 $config['config_split.config_split.dev']['status'] = TRUE;
 ```
 
