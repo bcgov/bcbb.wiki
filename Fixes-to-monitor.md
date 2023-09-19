@@ -13,4 +13,4 @@ The issue [was reported to the project maintainer](https://www.drupal.org/projec
 
 ### Custom fix
 
-Liam, please describe how you fixed it here
+`role_delegation` module creates new permissions to record which roles a role is allowed to delegate. These are named in the form `assign ROLE_ID role`. These new permissions will appear in the role files after config export. For functional tests to work, these permissions need to be added to a module `.permissions.yml` file.
