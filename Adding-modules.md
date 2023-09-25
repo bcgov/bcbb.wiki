@@ -6,7 +6,9 @@ Add the desired module to [*composer.json*](https://github.com/bcgov/bcbb/blob/1
 
 ### Custom modules
 
-Create custom modules in the [modules](https://github.com/bcgov/bcbb/tree/1.0.x/modules) directory in this repo then add them to `composer.json`.
+
+
+Create custom modules in the [modules](https://github.com/bcgov/bcbb/tree/1.0.x/modules) directory in this repo.
 
 #### Namespace for custom modules
 
