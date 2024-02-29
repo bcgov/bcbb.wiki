@@ -9,7 +9,7 @@ This required JavaScript (JS) to work. If the user does not have enabled JS, the
 
 ## Instructions
 
-The *Toggle details*[^1] custom module needs to be attached as a library. There are several ways to do this depending on the use case. In this example, adding the Library to `my_custom_theme.info.yml` will make it globally available to any page using the theme.
+The *Toggle details*<sup>[1](#footnote1)</sup> custom module needs to be attached as a library. There are several ways to do this depending on the use case. In this example, adding the Library to `my_custom_theme.info.yml` will make it globally available to any page using the theme.
 
 ```yaml
 libraries:
@@ -51,4 +51,4 @@ The complete code to toggle `<details>` will look something like this:
 > - You can add your own classes to the button
 > - The button does not need to be a sibling of the details wrapper, it can be anywhere on the page
 
-[^1]: *Toggle details* is part of the [*bcbb_other*](https://github.com/bcgov/bcbb/tree/1.0.x/modules/bcbb_other) module.
+<a name="footnote1">1</a>: *Toggle details* is part of the [*bcbb_other*](https://github.com/bcgov/bcbb/tree/1.0.x/modules/bcbb_other) module.
