@@ -26,7 +26,7 @@ Add this code where you what the button to appear.
 
 ### Targeting the list of `<details>` elements to toggle
 
-The toggle button will affect any `<details>` element where the parent has the class `bcbb-toggle-details-wrapper`.
+The toggle button will affect any `<details>` element where an ancestor element has the class `bcbb-toggle-details-wrapper`.
 
 The complete code to toggle `<details>` will look something like this:
 
