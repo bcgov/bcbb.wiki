@@ -13,7 +13,7 @@ Bootstrap 5 comes with class called `table-responsive` that will add a sideways 
 
 Javascript looks for tables wrapped in the class `table-responsive` then detects if the table fits in the viewport or not. If some of the table is off to the side, the code adds buttons the full height of the table to the side. A button will only show if there is offscreen content.
 
-![screenshot showing the scroll button on a table](/images/scrolling-table-button.png)
+![screenshot showing the scroll button on a table](images/scrolling-table-button.png)
 
 ## How to use it
 
