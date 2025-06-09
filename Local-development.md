@@ -92,7 +92,7 @@ Edit `settings.php`. At the bottom, un-comment the code which loads `settings.lo
 
 In your `settings.local.php` file, add the following:
 
-```
+```php
 // config sync directory.
 $settings['config_sync_directory'] = '../config/sync';
 
@@ -102,6 +102,8 @@ $settings['config_sync_directory'] = '../config/sync';
 // dev environment split.
 $config['config_split.config_split.dev']['status'] = TRUE;
 ```
+
+(Make sure the file starts with `<?php`).
 
 Once this is set up, you can export config with `ddev drush cr` or import config with `ddev drush cim`.
 
